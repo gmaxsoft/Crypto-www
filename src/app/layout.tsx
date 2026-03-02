@@ -5,6 +5,7 @@ import Footer from "@/components/Layout/Footer";
 import { ThemeProvider } from "next-themes";
 import ScrollToTop from "@/components/ScrollToTop";
 import Aoscompo from "@/utils/aos";
+import { I18nProvider } from "@/contexts/I18nContext";
 const font = DM_Sans({ subsets: ["latin"] });
 
 export default function RootLayout({
@@ -15,6 +16,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${font.className}`}>
+        <I18nProvider>
         <ThemeProvider
           attribute="class"
           enableSystem={true}
@@ -27,6 +29,7 @@ export default function RootLayout({
           </Aoscompo>
           <ScrollToTop />
         </ThemeProvider>
+        </I18nProvider>
       </body>
     </html>
   );

@@ -47,6 +47,10 @@ npm run lint     # Lintowanie kodu
 npm run deploy   # Deploy na GitHub Pages
 ```
 
+## Internacjonalizacja (i18n)
+
+Wszystkie teksty strony znajdują się w pliku `i18n/en.json`. Aby zmienić treść wyświetlaną na stronie, edytuj ten plik – zmiany będą widoczne po odświeżeniu aplikacji.
+
 ## Konfiguracja
 
 Uzupełnij zmienne w pliku `.env` (np. `NEXTAUTH_SECRET`, `NEXTAUTH_URL` dla NextAuth).

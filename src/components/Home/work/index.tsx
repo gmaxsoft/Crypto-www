@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { useTranslations } from "@/contexts/I18nContext";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { getImagePrefix } from "@/utils/utils";
@@ -20,20 +21,11 @@ const Work = () => {
     transition: { duration: 0.6, delay: 0.4 },
   };
 
-  const services = [
-    {
-      icon: "/images/icons/icon-consulting.svg",
-      text: "Blockchain Consulting",
-    },
-    {
-      icon: "/images/icons/icon-blockchain.svg",
-      text: "Blockchain Solutions",
-    },
-    {
-      icon: "/images/icons/icon-Services.svg",
-      text: "Custom Development",
-    },
-  ];
+  const t = useTranslations();
+  const services = t.work.services.map((s, i) => ({
+    icon: ["/images/icons/icon-consulting.svg", "/images/icons/icon-blockchain.svg", "/images/icons/icon-Services.svg"][i],
+    text: s.text,
+  }));
 
   return (
     <section className="md:pt-28" id="work">
@@ -44,10 +36,10 @@ const Work = () => {
             className="lg:col-span-7 col-span-12"
           >
             <p className="sm:text-28 text-18 text-white">
-              Work with <span className="text-primary">us</span>
+              {t.work.subtitle} <span className="text-primary">{t.work.us}</span>
             </p>
             <h2 className="sm:text-40 text-30 text-white lg:w-full md:w-70% font-medium">
-              Successfully launch your blockchain project.
+              {t.work.title}
             </h2>
             <div className="grid md:grid-cols-2 gap-7 mt-11">
               {services.map((service, index) => (

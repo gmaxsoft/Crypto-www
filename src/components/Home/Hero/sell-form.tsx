@@ -1,4 +1,6 @@
+"use client";
 import { useState, useEffect } from "react";
+import { useTranslations } from "@/contexts/I18nContext";
 import toast from "react-hot-toast";
 import Logo from "@/components/Layout/Header/Logo";
 import { CryptoData } from "@/app/api/data"; // Adjust import as necessary
@@ -9,6 +11,7 @@ interface Crypto {
 }
 
 const SellCrypto = () => {
+  const t = useTranslations();
   const [, setLoading] = useState(false);
   const [cryptos, setCryptos] = useState<Crypto[]>([]);
   const [formData, setFormData] = useState<{
@@ -60,10 +63,10 @@ const SellCrypto = () => {
     setLoading(true);
     try {
       await new Promise((resolve) => setTimeout(resolve, 2000));
-      toast.success("Crypto purchase successful!");
+      toast.success(t.sellForm.successToast);
       setFormData((prevData) => ({ ...prevData, amount: "" }));
     } catch (error) {
-      toast.error("An error occurred during the purchase.");
+      toast.error(t.sellForm.errorToast);
       console.error(error);
     } finally {
       setLoading(false);
@@ -113,7 +116,7 @@ const SellCrypto = () => {
             id="amount"
             type="number"
             name="amount"
-            placeholder="Amount"
+            placeholder={t.sellForm.amount}
             value={formData.amount}
             onChange={handleChange}
             min="0"
@@ -122,11 +125,11 @@ const SellCrypto = () => {
           />
         </div>
         <div className="flex justify-between mb-4 text-white">
-          <p>Total Price: </p>
+          <p>{t.sellForm.totalPrice} </p>
           <p>${totalCost}</p>
         </div>
         <button className="hover:text-darkmode font-medium text-18 bg-transparent w-full border border-primary rounded-lg py-3 text-primary hover:bg-primary">
-          Sell
+          {t.sellForm.sell}
         </button>
       </form>
     </div>

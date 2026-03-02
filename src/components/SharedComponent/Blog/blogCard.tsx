@@ -1,4 +1,6 @@
+"use client";
 import React from "react";
+import { useTranslations } from "@/contexts/I18nContext";
 import Image from "next/image";
 import { Blog } from "@/types/blog";
 import { format } from "date-fns";
@@ -6,6 +8,7 @@ import Link from "next/link";
 import { getImagePrefix } from "@/utils/utils";
 
 const BlogCard = ({ blog }: { blog: Blog }) => {
+  const t = useTranslations();
     const { title, coverImage, date, slug } = blog;
     return (
         <>
@@ -27,7 +30,7 @@ const BlogCard = ({ blog }: { blog: Blog }) => {
                         {title}
                     </h5>
                     <p className="text-primary text-17 font-medium ">
-                        Read More
+                        {t.blog.readMore}
                     </p>
                 </div>
             </Link>

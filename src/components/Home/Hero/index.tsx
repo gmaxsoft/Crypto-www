@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useTranslations } from "@/contexts/I18nContext";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import BuyCrypto from "./buy-form";
@@ -10,6 +11,7 @@ import { Icon } from "@iconify/react/dist/iconify.js";
 import { getImagePrefix } from "@/utils/utils";
 
 const Hero = () => {
+  const t = useTranslations();
   const [isBuying, setIsBuyingOpen] = useState(false);
   const [isSelling, setIsSellingOpen] = useState(false);
   const BuyRef = useRef<HTMLDivElement>(null);
@@ -68,25 +70,25 @@ const Hero = () => {
                 height={40}
               />
               <p className="text-white sm:text-28 text-18 mb-0">
-                Crypto On The <span className="text-primary">Go</span>
+                {t.hero.subtitle} <span className="text-primary">{t.hero.go}</span>
               </p>
             </div>
             <h1 className="font-medium lg:text-76 md:text-70 text-54 lg:text-start text-center text-white mb-10">
-              Buy and Sell <span className="text-primary">Crypto</span> of your{" "}
-              <span className="text-primary">choice</span>!
+              {t.hero.title} <span className="text-primary">{t.hero.crypto}</span> {t.hero.ofYour}{" "}
+              <span className="text-primary">{t.hero.choice}</span>!
             </h1>
             <div className="flex items-center md:justify-start justify-center gap-8">
               <button
                 className="bg-primary border border-primary rounded-lg text-21 font-medium hover:bg-transparent hover:text-primary text-darkmode py-2 px-7 z-50"
                 onClick={() => setIsBuyingOpen(true)}
               >
-                Buy Crypto
+                {t.hero.buyCrypto}
               </button>
               <button
                 className="bg-transparent border border-primary rounded-lg text-21 font-medium hover:bg-primary hover:text-darkmode text-primary py-2 px-7"
                 onClick={() => setIsSellingOpen(true)}
               >
-                Sell Crypto
+                {t.hero.sellCrypto}
               </button>
             </div>
             <div className="flex items-center md:justify-start justify-center gap-12 mt-20">

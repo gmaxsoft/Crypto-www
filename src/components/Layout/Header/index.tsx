@@ -1,15 +1,18 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { headerData } from "../Header/Navigation/menuData";
+import { useHeaderData } from "@/hooks/useMenuData";
 import Logo from "./Logo";
 import HeaderLink from "../Header/Navigation/HeaderLink";
 import MobileHeaderLink from "../Header/Navigation/MobileHeaderLink";
 import Signin from "@/components/Auth/SignIn";
 import SignUp from "@/components/Auth/SignUp";
 import { Icon } from "@iconify/react/dist/iconify.js";
+import { useTranslations } from "@/contexts/I18nContext";
 
 const Header: React.FC = () => {
+  const t = useTranslations();
+  const headerData = useHeaderData();
   const [navbarOpen, setNavbarOpen] = useState(false);
   const [sticky, setSticky] = useState(false);
   const [isSignInOpen, setIsSignInOpen] = useState(false);
@@ -110,7 +113,7 @@ const Header: React.FC = () => {
                 setIsSignInOpen(true);
               }}
             >
-              Sign In
+              {t.header.signIn}
             </Link>
             {isSignInOpen && (
               <div className="fixed top-0 left-0 w-full h-full bg-black bg-opacity-50 flex items-center justify-center z-50">
@@ -139,7 +142,7 @@ const Header: React.FC = () => {
                 setIsSignUpOpen(true);
               }}
             >
-              Sign Up
+              {t.header.signUp}
             </Link>
             {isSignUpOpen && (
               <div className="fixed top-0 left-0 w-full h-full bg-black bg-opacity-50 flex items-center justify-center z-50">
@@ -206,7 +209,7 @@ const Header: React.FC = () => {
                   setNavbarOpen(false);
                 }}
               >
-                Sign In
+                {t.header.signIn}
               </Link>
               <Link
                 href="#"
@@ -216,7 +219,7 @@ const Header: React.FC = () => {
                   setNavbarOpen(false);
                 }}
               >
-                Sign Up
+                {t.header.signUp}
               </Link>
             </div>
           </nav>

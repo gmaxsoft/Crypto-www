@@ -1,5 +1,6 @@
 "use client";
 import { signIn } from "next-auth/react";
+import { useTranslations } from "@/contexts/I18nContext";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -9,6 +10,7 @@ import Logo from "@/components/Layout/Header/Logo"
 import Loader from "@/components/Common/Loader";
 
 const Signin = () => {
+  const t = useTranslations();
   const router = useRouter();
 
   const [loginData, setLoginData] = useState({
@@ -54,7 +56,7 @@ const Signin = () => {
 
       <span className="z-1 relative my-8 block text-center before:content-[''] before:absolute before:h-px before:w-40% before:bg-dark_border before:bg-opacity-60 before:left-0 before:top-3 after:content-[''] after:absolute after:h-px after:w-40% after:bg-dark_border after:bg-opacity-60 after:top-3 after:right-0">
         <span className="text-body-secondary relative z-10 inline-block px-3 text-base text-white">
-          OR
+          {t.auth.or}
         </span>
       </span>
 
@@ -62,7 +64,7 @@ const Signin = () => {
         <div className="mb-[22px]">
           <input
             type="email"
-            placeholder="Email"
+            placeholder={t.auth.email}
             onChange={(e) =>
               setLoginData({ ...loginData, email: e.target.value })
             }
@@ -72,7 +74,7 @@ const Signin = () => {
         <div className="mb-[22px]">
           <input
             type="password"
-            placeholder="Password"
+            placeholder={t.auth.password}
             onChange={(e) =>
               setLoginData({ ...loginData, password: e.target.value })
             }
@@ -85,7 +87,7 @@ const Signin = () => {
             type="submit"
             className="bg-primary w-full py-3 rounded-lg text-18 font-medium border border-primary hover:text-primary hover:bg-transparent"
           >
-            Sign In {loading && <Loader />}
+            {t.auth.signIn} {loading && <Loader />}
           </button>
         </div>
       </form>
@@ -94,12 +96,12 @@ const Signin = () => {
         href="/forgot-password"
         className="mb-2 inline-block text-base text-dark hover:text-primary text-white dark:hover:text-primary"
       >
-        Forgot Password?
+        {t.auth.forgotPassword}
       </Link>
       <p className="text-body-secondary text-white text-base">
-        Not a member yet?{" "}
+        {t.auth.notMember}{" "}
         <Link href="/" className="text-primary hover:underline">
-          Sign Up
+          {t.auth.signUp}
         </Link>
       </p>
     </>

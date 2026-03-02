@@ -5,8 +5,10 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import Loader from "@/components/Common/Loader";
 import Logo from "@/components/Layout/Header/Logo";
+import { useTranslations } from "@/contexts/I18nContext";
 
 const ResetPassword = ({ token }: { token: string }) => {
+  const t = useTranslations();
   const [data, setData] = useState({
     newPassword: "",
     ReNewPassword: "",
@@ -99,7 +101,7 @@ const ResetPassword = ({ token }: { token: string }) => {
                 <div className="mb-[22px]">
                   <input
                     type="text"
-                    placeholder="New password"
+                    placeholder={t.auth.newPassword}
                     name="newPassword"
                     value={data?.newPassword}
                     onChange={handleChange}
@@ -111,7 +113,7 @@ const ResetPassword = ({ token }: { token: string }) => {
                 <div className="mb-[22px]">
                   <input
                     type="text"
-                    placeholder="New password"
+                    placeholder={t.auth.newPassword}
                     name="newPassword"
                     value={data?.newPassword}
                     onChange={handleChange}
@@ -124,7 +126,7 @@ const ResetPassword = ({ token }: { token: string }) => {
                     type="submit"
                     className="flex w-full cursor-pointer items-center justify-center rounded-md border border-primary bg-primary px-5 py-3 text-base text-white transition duration-300 ease-in-out hover:bg-blue-dark"
                   >
-                    Save Password {loader && <Loader />}
+                    {t.auth.savePassword} {loader && <Loader />}
                   </button>
                 </div>
               </form>

@@ -1,10 +1,15 @@
 "use client";
 import Image from "next/image";
-import { portfolioData } from "@/app/api/data";
+import { useTranslations } from "@/contexts/I18nContext";
 import { motion } from "framer-motion";
 import { getImagePrefix } from "@/utils/utils";
 
 const Portfolio = () => {
+  const t = useTranslations();
+  const portfolioData = t.portfolio.items.map((item, i) => ({
+    image: ["/images/portfolio/icon-wallet.svg", "/images/portfolio/icon-vault.svg", "/images/portfolio/icon-mobileapp.svg"][i],
+    title: item.title,
+  }));
   return (
     <section className="md:pt-48 sm:pt-28 pt-12" id="portfolio">
       <div className="container mx-auto lg:max-w-screen-xl px-4 sm:px-6">
@@ -29,15 +34,16 @@ const Portfolio = () => {
             transition={{ duration: 0.6 }}
           >
             <p className="sm:text-28 text-18 text-muted mb-4">
-              Cryptocurrency <span className="text-primary">Portfolio</span>
+              {t.portfolio.subtitle} <span className="text-primary">{t.portfolio.portfolio}</span>
             </p>
             <h2 className="text-white sm:text-40 text-30 mb-4 font-medium">
-              Create your crypto portfolio today with Crypto
-              <span className="text-primary">Go</span>!
+              {t.portfolio.title}
+              <span className="text-primary">{t.portfolio.go}</span>!
             </h2>
             <p className="text-muted text-opacity-60 text-18">
-              Coinbase has a variety of features that make it the best
-              <br className="md:block hidden" /> place to start trading.
+              {t.portfolio.description.split("\n").map((line, i) => (
+                <span key={i}>{line}{i === 0 && <br className="md:block hidden" />}</span>
+              ))}
             </p>
 
             <table className="w-full sm:w-[80%]">

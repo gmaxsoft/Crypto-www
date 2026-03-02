@@ -1,17 +1,24 @@
-import { perksData } from "@/app/api/data";
+"use client";
+import { useTranslations } from "@/contexts/I18nContext";
 import { getImagePrefix } from "@/utils/utils";
 import Image from "next/image";
 
 const Perks = () => {
+  const t = useTranslations();
+  const perksData = t.perks.items.map((item, i) => ({
+    ...item,
+    icon: ["/images/perks/icon-support.svg", "/images/perks/icon-community.svg", "/images/perks/icon-academy.svg"][i],
+    space: ["lg:mt-8", "lg:mt-14", "lg:mt-4"][i],
+  }));
   return (
     <section className="pb-28 relative">
       <div className="container mx-auto lg:max-w-screen-xl px-4">
         <div className="text-center">
           <p className="text-muted sm:text-28 text-18 mb-4 pb-6 relative after:content-[''] after:w-8 after:h-0.5 after:bg-primary after:absolute after:bottom-0 after:left-1/2">
-            Always By <span className="text-primary">your side</span>
+            {t.perks.subtitle} <span className="text-primary">{t.perks.yourSide}</span>
           </p>
           <h2 className="text-white sm:text-40 text-30 font-medium">
-            Be the first to use our Crypto<span className="text-primary">Go</span>
+            {t.perks.title}<span className="text-primary">{t.perks.go}</span>
             !
           </h2>
           <div className="mt-16 border border-border grid lg:grid-cols-3 sm:grid-cols-2 border-opacity-20 py-16 gap-10 px-20 rounded-3xl sm:bg-perk bg-dark_grey bg-opacity-35 lg:bg-bottom bg-center bg-no-repeat">

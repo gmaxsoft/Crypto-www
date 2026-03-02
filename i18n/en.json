@@ -1,0 +1,155 @@
+{
+  "header": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "menu": {
+      "buySell": "Buy & Sell",
+      "development": "Development",
+      "work": "Work",
+      "portfolio": "Portfolio",
+      "upgrade": "Upgrade"
+    }
+  },
+  "hero": {
+    "subtitle": "Crypto On The",
+    "go": "Go",
+    "title": "Buy and Sell",
+    "crypto": "Crypto",
+    "ofYour": "of your",
+    "choice": "choice",
+    "buyCrypto": "Buy Crypto",
+    "sellCrypto": "Sell Crypto"
+  },
+  "work": {
+    "subtitle": "Work with",
+    "us": "us",
+    "title": "Successfully launch your blockchain project.",
+    "services": [
+      { "text": "Blockchain Consulting" },
+      { "text": "Blockchain Solutions" },
+      { "text": "Custom Development" }
+    ]
+  },
+  "platform": {
+    "title": "Powered by the Crypto",
+    "go": "Go",
+    "platform": "Platform",
+    "description": "Our products empower people to have safer and more\ntrustworthy experiences.",
+    "getStarted": "Get Started"
+  },
+  "portfolio": {
+    "subtitle": "Cryptocurrency",
+    "portfolio": "Portfolio",
+    "title": "Create your crypto portfolio today with Crypto",
+    "go": "Go",
+    "description": "Coinbase has a variety of features that make it the best\nplace to start trading.",
+    "items": [
+      { "title": "Manage your portfolio" },
+      { "title": "Vault protection" },
+      { "title": "Mobile apps" }
+    ]
+  },
+  "upgrade": {
+    "subtitle": "Upgrade",
+    "title": "Upgrade Your Storage Layer",
+    "description": "Get faster, safer, more affordable cloud object storage with no centeral point of failure.",
+    "items": [
+      { "title": "100% Secure" },
+      { "title": "A Fraction of the Cost" },
+      { "title": "More Durable" },
+      { "title": "Easier to Use" }
+    ]
+  },
+  "perks": {
+    "subtitle": "Always By",
+    "yourSide": "your side",
+    "title": "Be the first to use our Crypto",
+    "go": "Go",
+    "items": [
+      {
+        "title": "24/7 Support",
+        "text": "Need help? Get your requests solved quickly via support team."
+      },
+      {
+        "title": "Community",
+        "text": "Join the conversations on our worldwide OKEx communities"
+      },
+      {
+        "title": "Academy",
+        "text": "Learn blockchain and<br /> crypto for free."
+      }
+    ]
+  },
+  "timeline": {
+    "subtitle": "Development",
+    "timeline": "timeline",
+    "title": "We can enter at any point or help you all the way through the development cycle.",
+    "items": [
+      {
+        "title": "Planning",
+        "text": "Map the project's scope and architecture"
+      },
+      {
+        "title": "Refinement",
+        "text": "Refine and improve your solution"
+      },
+      {
+        "title": "Prototype",
+        "text": "Build a working prototype to test your product"
+      },
+      {
+        "title": "Support",
+        "text": "Deploy the product and ensure full support by us"
+      }
+    ]
+  },
+  "footer": {
+    "copyright": "2025 Copright | CryptoGo",
+    "distributedBy": "Distributed by",
+    "links": "Links",
+    "information": "Information",
+    "subscribe": "Subscribe",
+    "subscribeDescription": "Subscribe to get the latest\nnews form us",
+    "enterEmail": "Enter Email",
+    "footerLinks": [
+      { "label": "Terms" },
+      { "label": "Disclosures" },
+      { "label": "Latest News" }
+    ]
+  },
+  "buyForm": {
+    "amount": "Amount",
+    "totalCost": "Total Cost:",
+    "buy": "Buy",
+    "successToast": "Crypto purchase successful!",
+    "errorToast": "An error occurred during the purchase."
+  },
+  "sellForm": {
+    "amount": "Amount",
+    "totalPrice": "Total Price:",
+    "sell": "Sell",
+    "successToast": "Crypto purchase successful!",
+    "errorToast": "An error occurred during the purchase."
+  },
+  "auth": {
+    "or": "OR",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "forgotPassword": "Forgot Password?",
+    "notMember": "Not a member yet?",
+    "alreadyHaveAccount": "Already have an account?",
+    "sendEmail": "Send Email",
+    "savePassword": "Save Password",
+    "newPassword": "New password",
+    "privacy": "Privacy",
+    "policy": "Policy",
+    "byCreatingAccount": "By creating an account you are agree with our",
+    "and": "and"
+  },
+  "blog": {
+    "readMore": "Read More"
+  }
+}

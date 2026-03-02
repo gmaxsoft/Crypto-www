@@ -5,8 +5,10 @@ import toast from "react-hot-toast";
 import axios from "axios";
 import Loader from "@/components/Common/Loader";
 import Logo from "@/components/Layout/Header/Logo";
+import { useTranslations } from "@/contexts/I18nContext";
 
 const ForgotPassword = () => {
+  const t = useTranslations();
   const [email, setEmail] = useState("");
   const [loader, setLoader] = useState(false);
 
@@ -64,7 +66,7 @@ const ForgotPassword = () => {
                 <div className="mb-[22px]">
                   <input
                     type="email"
-                    placeholder="Email"
+                    placeholder={t.auth.email}
                     name="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -77,7 +79,7 @@ const ForgotPassword = () => {
                     type="submit"
                     className="flex w-full cursor-pointer items-center justify-center rounded-md border border-primary bg-primary px-5 py-3 text-base text-white transition duration-300 ease-in-out hover:bg-blue-dark"
                   >
-                    Send Email {loader && <Loader />}
+                    {t.auth.sendEmail} {loader && <Loader />}
                   </button>
                 </div>
               </form>

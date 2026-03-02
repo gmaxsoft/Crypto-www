@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useTranslations } from "@/contexts/I18nContext";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import SocialSignUp from "../SocialSignUp";
@@ -7,6 +8,7 @@ import Logo from "@/components/Layout/Header/Logo";
 import { useState } from "react";
 import Loader from "@/components/Common/Loader";
 const SignUp = () => {
+  const t = useTranslations();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
@@ -47,7 +49,7 @@ const SignUp = () => {
 
       <span className="z-1 relative my-8 block text-center before:content-[''] before:absolute before:h-px before:w-40% before:bg-dark_border before:bg-opacity-60 before:left-0 before:top-3 after:content-[''] after:absolute after:h-px after:w-40% after:bg-dark_border after:bg-opacity-60 after:top-3 after:right-0">
         <span className="text-body-secondary relative z-10 inline-block px-3 text-base text-white">
-          OR
+          {t.auth.or}
         </span>
       </span>
 
@@ -55,7 +57,7 @@ const SignUp = () => {
         <div className="mb-[22px]">
           <input
             type="text"
-            placeholder="Name"
+            placeholder={t.auth.name}
             name="name"
             required
             className="w-full rounded-md border border-dark_border border-opacity-60 border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-grey focus:border-primary focus-visible:shadow-none text-white dark:focus:border-primary"
@@ -64,7 +66,7 @@ const SignUp = () => {
         <div className="mb-[22px]">
           <input
             type="email"
-            placeholder="Email"
+            placeholder={t.auth.email}
             name="email"
             required
             className="w-full rounded-md border border-dark_border border-opacity-60 border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-grey focus:border-primary focus-visible:shadow-none text-white dark:focus:border-primary"
@@ -73,7 +75,7 @@ const SignUp = () => {
         <div className="mb-[22px]">
           <input
             type="password"
-            placeholder="Password"
+            placeholder={t.auth.password}
             name="password"
             required
             className="w-full rounded-md border border-dark_border border-opacity-60 border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-grey focus:border-primary focus-visible:shadow-none text-white dark:focus:border-primary"
@@ -84,26 +86,26 @@ const SignUp = () => {
             type="submit"
             className="flex w-full items-center text-18 font-medium justify-center rounded-md bg-primary px-5 py-3 text-darkmode transition duration-300 ease-in-out hover:bg-transparent hover:text-primary border-primary border "
           >
-            Sign Up {loading && <Loader />}
+            {t.auth.signUp} {loading && <Loader />}
           </button>
         </div>
       </form>
 
       <p className="text-body-secondary mb-4 text-white text-base">
-        By creating an account you are agree with our{" "}
+        {t.auth.byCreatingAccount}{" "}
         <a href="/#" className="text-primary hover:underline">
-          Privacy
+          {t.auth.privacy}
         </a>{" "}
-        and{" "}
+        {t.auth.and}{" "}
         <a href="/#" className="text-primary hover:underline">
-          Policy
+          {t.auth.policy}
         </a>
       </p>
 
       <p className="text-body-secondary text-white text-base">
-        Already have an account?
+        {t.auth.alreadyHaveAccount}
         <Link href="/" className="pl-2 text-primary hover:underline">
-          Sign In
+          {t.auth.signIn}
         </Link>
       </p>
     </>

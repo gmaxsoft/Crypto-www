@@ -1,6 +1,9 @@
+"use client";
 import React from "react";
+import { useTranslations } from "@/contexts/I18nContext";
 
 const SocialSignIn = () => {
+  const t = useTranslations();
   return (
     <>
       <div className="flex gap-4">
@@ -8,7 +11,7 @@ const SocialSignIn = () => {
           //onClick={() => signIn("google")}
           className="flex w-full items-center justify-center gap-2.5 rounded-lg p-3.5 hover:bg-slateGray bg-deepSlate text-white"
         >
-          Sign In
+          {t.auth.signIn}
           <svg
             width="23"
             height="22"
@@ -51,7 +54,7 @@ const SocialSignIn = () => {
          // onClick={() => signIn("github")}
           className="flex w-full items-center justify-center gap-2.5 rounded-lg p-3.5 text-white bg-deepSlate hover:bg-slateGray"
         >
-          Sign In
+          {t.auth.signIn}
           <svg
             width="22"
             height="22"
