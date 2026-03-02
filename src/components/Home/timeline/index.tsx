@@ -1,19 +1,10 @@
 "use client";
 import Image from "next/image";
 import { timelineData } from "@/app/api/data";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { getImagePrefix } from "@/utils/utils";
 
 const TimeLine = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref);
-
-  const TopAnimation = {
-    initial: { y: "-100%", opacity: 0 },
-    animate: inView ? { y: 0, opacity: 1 } : { y: "-100%", opacity: 0 },
-    transition: { duration: 0.6, delay: 0.4 },
-  };
   return (
     <section className="md:pt-40 pt-9" id="development">
       <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md lg:px-16 px-4">
@@ -50,7 +41,7 @@ const TimeLine = () => {
                 <div className="text-right">
                   <h5 className="text-muted text-28 mb-3">Planning</h5>
                   <p className="text-18 text-muted text-opacity-60">
-                    Map the project's scope and architecture
+                    Map the project&apos;s scope and architecture
                   </p>
                 </div>
                 <div className="bg-light_grey bg-opacity-45 backdrop-blur-sm px-6 py-2 h-fit rounded-full">

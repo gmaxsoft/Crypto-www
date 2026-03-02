@@ -3,13 +3,11 @@ import { useState } from "react";
 import { signIn } from "next-auth/react";
 import toast from "react-hot-toast";
 import { validateEmail } from "../../../utils/validateEmail";
-import Loader from "@/components/Common/Loader";
-
 const MagicLink = () => {
   const [email, setEmail] = useState("");
-  const [loader, setLoader] = useState(false);
+  const [, setLoader] = useState(false);
 
-  const handleSubmit = (e: any) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!email) {

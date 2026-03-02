@@ -31,8 +31,11 @@ const ResetPassword = ({ token }: { token: string }) => {
             email: res.data.email,
           });
         }
-      } catch (error: any) {
-        toast.error(error?.response?.data);
+      } catch (error: unknown) {
+        const message = axios.isAxiosError(error) && typeof error.response?.data === "string"
+          ? error.response.data
+          : "Verification failed";
+        toast.error(message);
         router.push("/forgot-password");
       }
     };
@@ -70,8 +73,11 @@ const ResetPassword = ({ token }: { token: string }) => {
       }
 
       setLoader(false);
-    } catch (error: any) {
-      toast.error(error.response.data);
+    } catch (error: unknown) {
+      const message = axios.isAxiosError(error) && typeof error.response?.data === "string"
+        ? error.response.data
+        : "An error occurred";
+      toast.error(message);
       setLoader(false);
     }
   };
